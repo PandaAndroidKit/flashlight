@@ -48,15 +48,6 @@ class FlashlightWidgetProvider : AppWidgetProvider() {
         ) {
             val views = RemoteViews(context.packageName, R.layout.widget_flashlight)
 
-            // Localized texts
-            views.setTextViewText(R.id.widget_title, context.getString(R.string.widget_label))
-            val statusText = if (isOn) {
-                context.getString(R.string.flashlight_state_on)
-            } else {
-                context.getString(R.string.flashlight_state_off)
-            }
-            views.setTextViewText(R.id.widget_status, statusText)
-
             // Drawables for state
             val iconRes = if (isOn) R.drawable.ic_flashlight_on else R.drawable.ic_flashlight_off
             val bgRes = if (isOn) R.drawable.widget_bg_on else R.drawable.widget_bg_off
