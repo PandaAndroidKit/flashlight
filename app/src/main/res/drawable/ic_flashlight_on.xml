@@ -1,25 +1,22 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="48dp"
-    android:height="48dp"
+    android:width="24dp"
+    android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
   <!-- Rays -->
   <path
-      android:fillColor="#FFD54F"
-      android:pathData="M12,1v2M5,4l1.5,1.5M19,4l-1.5,1.5"
-      android:strokeWidth="1.5"
-      android:strokeColor="#FFD54F"
-      android:strokeLineCap="round"/>
-  <!-- Body -->
-  <path
-      android:fillColor="#FFCA28"
-      android:pathData="M7,6h10l-2,4v10H9V10L7,6z"/>
-  <!-- Light Beam / Front -->
+      android:fillColor="#FFC107"
+      android:pathData="M12,0l2,2h-4L12,0z M4,4l2,2l-1.41,1.41L2.59,5.41L4,4z M20,4l-1.41,1.41l-1.41,-1.41L18.59,2.59L20,4z"/>
+  <!-- Head -->
   <path
       android:fillColor="#FFE082"
-      android:pathData="M7,6h10v2H7z"/>
-  <!-- Button -->
+      android:pathData="M9,2h6v2h-6V2z"/>
+  <!-- Body -->
   <path
-      android:fillColor="#E65100"
-      android:pathData="M11,12h2v3h-2z"/>
+      android:fillColor="#FFB300"
+      android:pathData="M7,5h10v16H7V5z"/>
+  <!-- Switch -->
+  <path
+      android:fillColor="#D84315"
+      android:pathData="M10,10h4v2h-4V10z"/>
 </vector>

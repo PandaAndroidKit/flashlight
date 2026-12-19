@@ -18,8 +18,15 @@ class FlashlightTileService : TileService() {
 
     override fun onClick() {
         super.onClick()
-        val newState = FlashlightManager.toggleTorch(this)
-        updateTileState(newState)
+        if (isLocked) {
+            unlockAndRun {
+                val newState = FlashlightManager.toggleTorch(this)
+                updateTileState(newState)
+            }
+        } else {
+            val newState = FlashlightManager.toggleTorch(this)
+            updateTileState(newState)
+        }
     }
 
     private fun updateTileState(isOn: Boolean) {
@@ -27,7 +34,7 @@ class FlashlightTileService : TileService() {
         tile.state = if (isOn) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.label = getString(R.string.tile_label)
 
-        val iconRes = if (isOn) R.drawable.ic_flashlight_animated else R.drawable.ic_flashlight_tile
+        val iconRes = if (isOn) R.drawable.ic_flashlight_on else R.drawable.ic_flashlight_off
         tile.icon = Icon.createWithResource(this, iconRes)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {

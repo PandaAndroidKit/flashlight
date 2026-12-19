@@ -2,7 +2,5 @@
     <string name="app_name">Taschenlampe</string>
     <string name="tile_label">Taschenlampe</string>
     <string name="widget_label">Taschenlampe</string>
-    <string name="flashlight_state_on">Taschenlampe AN</string>
-    <string name="flashlight_state_off">Taschenlampe AUS</string>
     <string name="flashlight_in_use">Taschenlampe wird von einer anderen App verwendet</string>
 </resources>

@@ -12,8 +12,8 @@ android {
         applicationId = "github.pandaandroidkit.flashlight"
         minSdk = 16
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.0.6"
+        versionCode = 20
+        versionName = "1.0.17"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

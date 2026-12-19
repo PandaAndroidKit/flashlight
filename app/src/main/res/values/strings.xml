@@ -2,7 +2,5 @@
     <string name="app_name">Flashlight</string>
     <string name="tile_label">Flashlight</string>
     <string name="widget_label">Flashlight</string>
-    <string name="flashlight_state_on">Flashlight ON</string>
-    <string name="flashlight_state_off">Flashlight OFF</string>
     <string name="flashlight_in_use">Flashlight is in use by another app</string>
 </resources>

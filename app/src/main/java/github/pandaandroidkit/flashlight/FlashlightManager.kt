@@ -1,7 +1,6 @@
 package github.pandaandroidkit.flashlight
 
 import android.content.Context
-import android.hardware.camera2.CameraAccessException
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.os.Build
@@ -25,6 +24,7 @@ object FlashlightManager {
     private var legacyCamera: android.hardware.Camera? = null
 
     private fun getCameraId(cameraManager: CameraManager): String? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) return null
         if (cameraId != null) return cameraId
         try {
             for (id in cameraManager.cameraIdList) {
@@ -36,7 +36,6 @@ object FlashlightManager {
                     return id
                 }
             }
-            // Fallback: any camera with flash
             for (id in cameraManager.cameraIdList) {
                 val characteristics = cameraManager.getCameraCharacteristics(id)
                 if (characteristics.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true) {
@@ -141,9 +140,6 @@ object FlashlightManager {
                 cameraManager.setTorchMode(id, targetState)
                 isTorchOn = targetState
                 notifyStateChanged(appContext, targetState)
-            } catch (e: CameraAccessException) {
-                Log.e(TAG, "Error setting torch mode: camera in use or unavailable", e)
-                showInUseToast(appContext)
             } catch (e: Exception) {
                 Log.e(TAG, "Error setting torch mode", e)
                 showInUseToast(appContext)
@@ -154,36 +150,6 @@ object FlashlightManager {
             notifyStateChanged(appContext, isTorchOn)
         }
         return isTorchOn
-    }
-
-    fun setTorchMode(context: Context, enabled: Boolean) {
-        val appContext = context.applicationContext
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            val cameraManager = appContext.getSystemService(Context.CAMERA_SERVICE) as? CameraManager ?: return
-            val id = getCameraId(cameraManager) ?: return
-
-            registerCallback(appContext)
-
-            if (!isTorchAvailable && enabled) {
-                showInUseToast(appContext)
-                return
-            }
-
-            try {
-                cameraManager.setTorchMode(id, enabled)
-                isTorchOn = enabled
-                notifyStateChanged(appContext, enabled)
-            } catch (e: CameraAccessException) {
-                Log.e(TAG, "Error setting torch mode to $enabled", e)
-                showInUseToast(appContext)
-            } catch (e: Exception) {
-                Log.e(TAG, "Error setting torch mode to $enabled", e)
-                showInUseToast(appContext)
-            }
-        } else {
-            toggleTorchLegacy(appContext, enabled)
-            notifyStateChanged(appContext, isTorchOn)
-        }
     }
 
     fun notifyStateChanged(context: Context, enabled: Boolean) {
