@@ -4,6 +4,7 @@ import android.content.Context
 import android.hardware.camera2.CameraAccessException
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -21,6 +22,7 @@ object FlashlightManager {
 
     private var cameraId: String? = null
     private var isCallbackRegistered = false
+    private var legacyCamera: android.hardware.Camera? = null
 
     private fun getCameraId(cameraManager: CameraManager): String? {
         if (cameraId != null) return cameraId
@@ -55,6 +57,7 @@ object FlashlightManager {
     }
 
     fun registerCallback(context: Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
         if (isCallbackRegistered) return
         val appContext = context.applicationContext
         val cameraManager = appContext.getSystemService(Context.CAMERA_SERVICE) as? CameraManager ?: return
@@ -84,55 +87,102 @@ object FlashlightManager {
         }
     }
 
+    private fun toggleTorchLegacy(context: Context, enabled: Boolean): Boolean {
+        try {
+            if (enabled) {
+                if (legacyCamera == null) {
+                    legacyCamera = android.hardware.Camera.open()
+                }
+                val params = legacyCamera?.parameters
+                val supportedFlashModes = params?.supportedFlashModes
+                if (supportedFlashModes != null && supportedFlashModes.contains(android.hardware.Camera.Parameters.FLASH_MODE_TORCH)) {
+                    params.flashMode = android.hardware.Camera.Parameters.FLASH_MODE_TORCH
+                    legacyCamera?.parameters = params
+                    legacyCamera?.startPreview()
+                    isTorchOn = true
+                } else {
+                    showInUseToast(context)
+                    isTorchOn = false
+                }
+            } else {
+                if (legacyCamera != null) {
+                    val params = legacyCamera?.parameters
+                    params?.flashMode = android.hardware.Camera.Parameters.FLASH_MODE_OFF
+                    legacyCamera?.parameters = params
+                    legacyCamera?.stopPreview()
+                    legacyCamera?.release()
+                    legacyCamera = null
+                }
+                isTorchOn = false
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error in legacy camera flashlight", e)
+            showInUseToast(context)
+            isTorchOn = false
+        }
+        return isTorchOn
+    }
+
     fun toggleTorch(context: Context): Boolean {
         val appContext = context.applicationContext
-        val cameraManager = appContext.getSystemService(Context.CAMERA_SERVICE) as? CameraManager ?: return isTorchOn
-        val id = getCameraId(cameraManager) ?: return isTorchOn
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            val cameraManager = appContext.getSystemService(Context.CAMERA_SERVICE) as? CameraManager ?: return isTorchOn
+            val id = getCameraId(cameraManager) ?: return isTorchOn
 
-        registerCallback(appContext)
+            registerCallback(appContext)
 
-        if (!isTorchAvailable) {
-            showInUseToast(appContext)
-            return isTorchOn
-        }
+            if (!isTorchAvailable) {
+                showInUseToast(appContext)
+                return isTorchOn
+            }
 
-        val targetState = !isTorchOn
-        try {
-            cameraManager.setTorchMode(id, targetState)
-            isTorchOn = targetState
-            notifyStateChanged(appContext, targetState)
-        } catch (e: CameraAccessException) {
-            Log.e(TAG, "Error setting torch mode: camera in use or unavailable", e)
-            showInUseToast(appContext)
-        } catch (e: Exception) {
-            Log.e(TAG, "Error setting torch mode", e)
-            showInUseToast(appContext)
+            val targetState = !isTorchOn
+            try {
+                cameraManager.setTorchMode(id, targetState)
+                isTorchOn = targetState
+                notifyStateChanged(appContext, targetState)
+            } catch (e: CameraAccessException) {
+                Log.e(TAG, "Error setting torch mode: camera in use or unavailable", e)
+                showInUseToast(appContext)
+            } catch (e: Exception) {
+                Log.e(TAG, "Error setting torch mode", e)
+                showInUseToast(appContext)
+            }
+        } else {
+            val targetState = !isTorchOn
+            toggleTorchLegacy(appContext, targetState)
+            notifyStateChanged(appContext, isTorchOn)
         }
         return isTorchOn
     }
 
     fun setTorchMode(context: Context, enabled: Boolean) {
         val appContext = context.applicationContext
-        val cameraManager = appContext.getSystemService(Context.CAMERA_SERVICE) as? CameraManager ?: return
-        val id = getCameraId(cameraManager) ?: return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            val cameraManager = appContext.getSystemService(Context.CAMERA_SERVICE) as? CameraManager ?: return
+            val id = getCameraId(cameraManager) ?: return
 
-        registerCallback(appContext)
+            registerCallback(appContext)
 
-        if (!isTorchAvailable && enabled) {
-            showInUseToast(appContext)
-            return
-        }
+            if (!isTorchAvailable && enabled) {
+                showInUseToast(appContext)
+                return
+            }
 
-        try {
-            cameraManager.setTorchMode(id, enabled)
-            isTorchOn = enabled
-            notifyStateChanged(appContext, enabled)
-        } catch (e: CameraAccessException) {
-            Log.e(TAG, "Error setting torch mode to $enabled", e)
-            showInUseToast(appContext)
-        } catch (e: Exception) {
-            Log.e(TAG, "Error setting torch mode to $enabled", e)
-            showInUseToast(appContext)
+            try {
+                cameraManager.setTorchMode(id, enabled)
+                isTorchOn = enabled
+                notifyStateChanged(appContext, enabled)
+            } catch (e: CameraAccessException) {
+                Log.e(TAG, "Error setting torch mode to $enabled", e)
+                showInUseToast(appContext)
+            } catch (e: Exception) {
+                Log.e(TAG, "Error setting torch mode to $enabled", e)
+                showInUseToast(appContext)
+            }
+        } else {
+            toggleTorchLegacy(appContext, enabled)
+            notifyStateChanged(appContext, isTorchOn)
         }
     }
 

@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.6] - 2026-03-08
+
+### Added
+- Added full backward compatibility for older devices down to Android 4.1 Jelly Bean (API 16) using legacy Camera API fallback.
+- Enabled R8 code shrinking and resource optimization to minimize app size.
+
+### Known Issues (Hata elden kaçtı)
+- System Toast icon badge: On Android 11+ and OEM ROMs (e.g. Samsung One UI), system Toast renderer automatically prepends app icon for security/identification which cannot be overridden at application code level.
+
 ## [1.0.5] - 2026-03-08
 
 ### Added
