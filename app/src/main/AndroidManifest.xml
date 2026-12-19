@@ -16,19 +16,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PandaFlashlight">
 
-        <!-- Launcher activity with no UI layout -->
+        <!-- Main Activity without launcher intent-filter (Launcher icon removed) -->
         <activity
             android:name=".MainActivity"
-            android:exported="true"
+            android:exported="false"
             android:theme="@android:style/Theme.NoDisplay"
             android:excludeFromRecents="true"
             android:noHistory="true"
-            android:taskAffinity="">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:taskAffinity="" />
 
         <!-- Quick Settings Control Center Tile -->
         <service

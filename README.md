@@ -7,7 +7,7 @@
 **Panda Flashlight** is a lightweight, instant-toggle flashlight application for Android. 
 
 #### Features
-- **Instant Activation**: Taps immediately toggle the flashlight without UI overhead.
+- **Quick Settings & Widget Focus**: Operates via Quick Settings Tile and Home Screen Widget without launcher clutter.
 - **Quick Settings Tile**: Control the flashlight directly from the system notification panel.
 - **Home Screen Widget**: Interactive widget displaying real-time status with quick toggle.
 - **Robust Camera2 Integration**: Utilizes modern Camera2 API with automatic torch state synchronization.
@@ -20,7 +20,7 @@
 **Panda Flashlight**, Android için geliştirilmiş son derece hafif ve hızlı bir el feneri uygulamasıdır.
 
 #### Özellikler
-- **Anında Açma/Kapatma**: Uygulama simgesine dokunulduğunda ekrana arayüz gelmeden fener anında açılır/kapanır.
+- **Hızlı Ayarlar ve Widget Odaklı**: Başlatıcıda simge kalabalığı yaratmadan doğrudan Hızlı Ayarlar Kutucuğu ve Ekran Widget'ı üzerinden çalışır.
 - **Hızlı Ayarlar Kutucuğu**: Bildirim panelinden tek dokunuşla feneri kontrol edin.
 - **Ana Ekran Widget**: Anlık durumu gösteren ve dokunulduğunda durumu değiştiren interaktif widget.
 - **Güçlü Camera2 Entegrasyonu**: Modern Camera2 API'si ve gerçek zamanlı durum eşzamanlaması.
