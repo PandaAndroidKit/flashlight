@@ -4,4 +4,5 @@
     <string name="widget_label">Фонарик</string>
     <string name="flashlight_state_on">Фонарик ВКЛ</string>
     <string name="flashlight_state_off">Фонарик ВЫКЛ</string>
+    <string name="flashlight_in_use">Фонарик используется другим приложением</string>
 </resources>

@@ -4,4 +4,5 @@
     <string name="widget_label">Lampe de poche</string>
     <string name="flashlight_state_on">Lampe allumée</string>
     <string name="flashlight_state_off">Lampe éteinte</string>
+    <string name="flashlight_in_use">La lampe de poche est utilisée par une autre application</string>
 </resources>

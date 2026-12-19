@@ -4,4 +4,5 @@
     <string name="widget_label">Torcia</string>
     <string name="flashlight_state_on">Torcia ACCESA</string>
     <string name="flashlight_state_off">Torcia SPENTA</string>
+    <string name="flashlight_in_use">La torcia è in uso da un\'altra applicazione</string>
 </resources>

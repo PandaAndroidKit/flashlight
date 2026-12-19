@@ -1,17 +1,22 @@
 package github.pandaandroidkit.flashlight
 
 import android.content.Context
+import android.hardware.camera2.CameraAccessException
 import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.widget.Toast
 
 object FlashlightManager {
 
     private const val TAG = "FlashlightManager"
 
     var isTorchOn: Boolean = false
+        private set
+
+    var isTorchAvailable: Boolean = true
         private set
 
     private var cameraId: String? = null
@@ -43,6 +48,12 @@ object FlashlightManager {
         return null
     }
 
+    private fun showInUseToast(context: Context) {
+        Handler(Looper.getMainLooper()).post {
+            Toast.makeText(context, R.string.flashlight_in_use, Toast.LENGTH_SHORT).show()
+        }
+    }
+
     fun registerCallback(context: Context) {
         if (isCallbackRegistered) return
         val appContext = context.applicationContext
@@ -51,8 +62,17 @@ object FlashlightManager {
 
         try {
             cameraManager.registerTorchCallback(object : CameraManager.TorchCallback() {
+                override fun onTorchModeUnavailable(camId: String) {
+                    if (camId == id) {
+                        isTorchAvailable = false
+                        isTorchOn = false
+                        notifyStateChanged(appContext, false)
+                    }
+                }
+
                 override fun onTorchModeChanged(camId: String, enabled: Boolean) {
                     if (camId == id) {
+                        isTorchAvailable = true
                         isTorchOn = enabled
                         notifyStateChanged(appContext, enabled)
                     }
@@ -71,13 +91,22 @@ object FlashlightManager {
 
         registerCallback(appContext)
 
+        if (!isTorchAvailable) {
+            showInUseToast(appContext)
+            return isTorchOn
+        }
+
         val targetState = !isTorchOn
         try {
             cameraManager.setTorchMode(id, targetState)
             isTorchOn = targetState
             notifyStateChanged(appContext, targetState)
+        } catch (e: CameraAccessException) {
+            Log.e(TAG, "Error setting torch mode: camera in use or unavailable", e)
+            showInUseToast(appContext)
         } catch (e: Exception) {
             Log.e(TAG, "Error setting torch mode", e)
+            showInUseToast(appContext)
         }
         return isTorchOn
     }
@@ -89,12 +118,21 @@ object FlashlightManager {
 
         registerCallback(appContext)
 
+        if (!isTorchAvailable && enabled) {
+            showInUseToast(appContext)
+            return
+        }
+
         try {
             cameraManager.setTorchMode(id, enabled)
             isTorchOn = enabled
             notifyStateChanged(appContext, enabled)
+        } catch (e: CameraAccessException) {
+            Log.e(TAG, "Error setting torch mode to $enabled", e)
+            showInUseToast(appContext)
         } catch (e: Exception) {
             Log.e(TAG, "Error setting torch mode to $enabled", e)
+            showInUseToast(appContext)
         }
     }
 

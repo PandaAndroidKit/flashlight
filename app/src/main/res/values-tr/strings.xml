@@ -4,4 +4,5 @@
     <string name="widget_label">El Feneri</string>
     <string name="flashlight_state_on">Fener AÇIK</string>
     <string name="flashlight_state_off">Fener KAPALI</string>
+    <string name="flashlight_in_use">El feneri başka bir uygulama tarafından kullanılıyor</string>
 </resources>

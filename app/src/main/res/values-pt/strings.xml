@@ -4,4 +4,5 @@
     <string name="widget_label">Lanterna</string>
     <string name="flashlight_state_on">Lanterna Ligada</string>
     <string name="flashlight_state_off">Lanterna Desligada</string>
+    <string name="flashlight_in_use">A lanterna está em uso por outro aplicativo</string>
 </resources>
