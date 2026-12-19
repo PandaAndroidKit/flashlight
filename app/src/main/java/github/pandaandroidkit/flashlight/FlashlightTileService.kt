@@ -26,13 +26,12 @@ class FlashlightTileService : TileService() {
         val tile = qsTile ?: return
         tile.state = if (isOn) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.label = getString(R.string.tile_label)
-        tile.icon = Icon.createWithResource(this, R.drawable.ic_flashlight_tile)
+
+        val iconRes = if (isOn) R.drawable.ic_flashlight_animated else R.drawable.ic_flashlight_tile
+        tile.icon = Icon.createWithResource(this, iconRes)
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            tile.subtitle = if (isOn) {
-                getString(R.string.flashlight_state_on)
-            } else {
-                getString(R.string.flashlight_state_off)
-            }
+            tile.subtitle = null
         }
         tile.updateTile()
     }
