@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Lanterna</string>
+    <string name="tile_label">Lanterna</string>
+    <string name="widget_label">Lanterna</string>
+    <string name="flashlight_state_on">Lanterna Ligada</string>
+    <string name="flashlight_state_off">Lanterna Desligada</string>
+</resources>

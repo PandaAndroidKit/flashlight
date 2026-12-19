@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">手电筒</string>
+    <string name="tile_label">手电筒</string>
+    <string name="widget_label">手电筒</string>
+    <string name="flashlight_state_on">手电筒 已开启</string>
+    <string name="flashlight_state_off">手电筒 已关闭</string>
+</resources>

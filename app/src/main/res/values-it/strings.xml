@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Torcia</string>
+    <string name="tile_label">Torcia</string>
+    <string name="widget_label">Torcia</string>
+    <string name="flashlight_state_on">Torcia ACCESA</string>
+    <string name="flashlight_state_off">Torcia SPENTA</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Linterna</string>
+    <string name="tile_label">Linterna</string>
+    <string name="widget_label">Linterna</string>
+    <string name="flashlight_state_on">Linterna Encendida</string>
+    <string name="flashlight_state_off">Linterna Apagada</string>
+</resources>

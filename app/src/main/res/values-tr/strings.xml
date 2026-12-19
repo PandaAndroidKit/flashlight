@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">El Feneri</string>
+    <string name="tile_label">El Feneri</string>
+    <string name="widget_label">El Feneri</string>
+    <string name="flashlight_state_on">Fener AÇIK</string>
+    <string name="flashlight_state_off">Fener KAPALI</string>
+</resources>

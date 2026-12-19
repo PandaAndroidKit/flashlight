@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Lampe de poche</string>
+    <string name="tile_label">Lampe de poche</string>
+    <string name="widget_label">Lampe de poche</string>
+    <string name="flashlight_state_on">Lampe allumée</string>
+    <string name="flashlight_state_off">Lampe éteinte</string>
+</resources>

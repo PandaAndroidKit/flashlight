@@ -1,0 +1,105 @@
+package github.pandaandroidkit.flashlight
+
+import android.content.Context
+import android.hardware.camera2.CameraCharacteristics
+import android.hardware.camera2.CameraManager
+import android.os.Handler
+import android.os.Looper
+import android.util.Log
+
+object FlashlightManager {
+
+    private const val TAG = "FlashlightManager"
+
+    var isTorchOn: Boolean = false
+        private set
+
+    private var cameraId: String? = null
+    private var isCallbackRegistered = false
+
+    private fun getCameraId(cameraManager: CameraManager): String? {
+        if (cameraId != null) return cameraId
+        try {
+            for (id in cameraManager.cameraIdList) {
+                val characteristics = cameraManager.getCameraCharacteristics(id)
+                val hasFlash = characteristics.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true
+                val facing = characteristics.get(CameraCharacteristics.LENS_FACING)
+                if (hasFlash && facing == CameraCharacteristics.LENS_FACING_BACK) {
+                    cameraId = id
+                    return id
+                }
+            }
+            // Fallback: any camera with flash
+            for (id in cameraManager.cameraIdList) {
+                val characteristics = cameraManager.getCameraCharacteristics(id)
+                if (characteristics.get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true) {
+                    cameraId = id
+                    return id
+                }
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error obtaining camera ID", e)
+        }
+        return null
+    }
+
+    fun registerCallback(context: Context) {
+        if (isCallbackRegistered) return
+        val appContext = context.applicationContext
+        val cameraManager = appContext.getSystemService(Context.CAMERA_SERVICE) as? CameraManager ?: return
+        val id = getCameraId(cameraManager) ?: return
+
+        try {
+            cameraManager.registerTorchCallback(object : CameraManager.TorchCallback() {
+                override fun onTorchModeChanged(camId: String, enabled: Boolean) {
+                    if (camId == id) {
+                        isTorchOn = enabled
+                        notifyStateChanged(appContext, enabled)
+                    }
+                }
+            }, Handler(Looper.getMainLooper()))
+            isCallbackRegistered = true
+        } catch (e: Exception) {
+            Log.e(TAG, "Error registering torch callback", e)
+        }
+    }
+
+    fun toggleTorch(context: Context): Boolean {
+        val appContext = context.applicationContext
+        val cameraManager = appContext.getSystemService(Context.CAMERA_SERVICE) as? CameraManager ?: return isTorchOn
+        val id = getCameraId(cameraManager) ?: return isTorchOn
+
+        registerCallback(appContext)
+
+        val targetState = !isTorchOn
+        try {
+            cameraManager.setTorchMode(id, targetState)
+            isTorchOn = targetState
+            notifyStateChanged(appContext, targetState)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error setting torch mode", e)
+        }
+        return isTorchOn
+    }
+
+    fun setTorchMode(context: Context, enabled: Boolean) {
+        val appContext = context.applicationContext
+        val cameraManager = appContext.getSystemService(Context.CAMERA_SERVICE) as? CameraManager ?: return
+        val id = getCameraId(cameraManager) ?: return
+
+        registerCallback(appContext)
+
+        try {
+            cameraManager.setTorchMode(id, enabled)
+            isTorchOn = enabled
+            notifyStateChanged(appContext, enabled)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error setting torch mode to $enabled", e)
+        }
+    }
+
+    fun notifyStateChanged(context: Context, enabled: Boolean) {
+        FlashlightTileService.requestUpdate(context)
+        FlashlightWidgetProvider.updateAllWidgets(context, enabled)
+    }
+}

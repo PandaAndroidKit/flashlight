@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">懐中電灯</string>
+    <string name="tile_label">懐中電灯</string>
+    <string name="widget_label">懐中電灯</string>
+    <string name="flashlight_state_on">懐中電灯 ON</string>
+    <string name="flashlight_state_off">懐中電灯 OFF</string>
+</resources>
